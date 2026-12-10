@@ -44,19 +44,19 @@ context('Function Documentation', () => {
     it('should find file:sync with search term "exist_home"', () => {
       cy.get('#query-field')
         .type('exist_home{enter}')
-      cy.get('.function-head')
-        .should('exist')
-        .click()
       cy.url()
         .should('include', 'q=exist_home')
-      // code is highlighted
-      cy.get('.language-xquery')
-        .should('exist')
-      // button is visible
-      cy.get('.extended-docs')
-        .should('exist')
-        .click()
-      // displays MD
+      cy.contains('.function', 'file:sync')
+        .should('be.visible')
+        .within(() => {
+          cy.get('.parameters')
+            .should('contain', 'EXIST_HOME')
+          cy.get('.language-xquery')
+            .should('exist')
+          cy.get('.extended-docs')
+            .should('exist')
+            .click()
+        })
       cy.get('zero-md')
         .should('exist')
     })
